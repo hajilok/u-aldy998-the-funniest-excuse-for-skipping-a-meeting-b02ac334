@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: MIT
 // The Funniest Excuse for Skipping a Meeting — the entry writes one line.
 //
-// Gen-2 tournament champion (see /tmp/u-aldy998-the-funniest-excuse-for-skipping-a-meeting-b02ac334-judge-verdict*.md):
-// "I can't make this one — my calendar says I'm free, but my soul has filed
-// an appeal and the hearing is right now." Explicit excuse (criterion 1),
-// two-beat legal case (criterion 2), spoken phrasing, fresh wording, one
-// tight line of 114 characters — inside the 1-140 gate.
+// Gen-3 tournament champion (see /tmp/u-aldy998-the-funniest-excuse-for-skipping-a-meeting-b02ac334-judge-verdict-gen3.md):
+// "I can't join — I left the oven on in 2019 and my house has been
+// preheating for seven years." Explicit excuse (criterion 1), two-beat
+// 2019-oven escalation (criterion 2), spoken phrasing, fresh wording, one
+// tight line of 91 characters — inside the 1-140 gate. Mean game score
+// 0.85 vs the Gen-2 live entry (margins 4 and 3, both slot orders).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "I can't make this one — my calendar says I'm free, but my soul has filed an appeal and the hearing is right now.";
+  "I can't join — I left the oven on in 2019 and my house has been preheating for seven years.";
 
 // The gate refuses anything outside 1-140 characters, anything that is only
 // whitespace, or anything spanning more than one line — fail loudly here
