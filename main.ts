@@ -1,17 +1,18 @@
 // SPDX-License-Identifier: MIT
-// The Funniest Excuse for Skipping a Meeting — the entry writes one line.
+// The Funniest Excuse for Skipping a Meeting — defense round (round 3).
+// The entry writes one line: the funniest excuse for skipping a meeting.
 //
-// Gen-3 tournament champion (see /tmp/u-aldy998-the-funniest-excuse-for-skipping-a-meeting-b02ac334-judge-verdict-gen3.md):
-// "I can't join — I left the oven on in 2019 and my house has been
-// preheating for seven years." Explicit excuse (criterion 1), two-beat
-// 2019-oven escalation (criterion 2), spoken phrasing, fresh wording, one
-// tight line of 91 characters — inside the 1-140 gate. Mean game score
-// 0.85 vs the Gen-2 live entry (margins 4 and 3, both slot orders).
+// Gen-4 tournament champion: "I have to miss it — my cat is presenting her
+// Q3 review, I am the only attendee, and I am failing." Three escalating
+// beats in one line — the cat runs the review, the narrator is the whole
+// audience, and the narrator is failing it — against the Gen-3 oven line's
+// single escalation. Mean game score 0.90 vs the live entry (margin 4 in
+// both slot orders). 97 characters, inside the 1-140 gate. The em dash
+// opens the excuse; the commas stack the three beats.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 
 const LINE =
-  "I can't join — I left the oven on in 2019 and my house has been preheating for seven years.";
+  "I have to miss it — my cat is presenting her Q3 review, I am the only attendee, and I am failing.";
 
 // The gate refuses anything outside 1-140 characters, anything that is only
 // whitespace, or anything spanning more than one line — fail loudly here
@@ -22,9 +23,10 @@ if (
   !/\S/.test(LINE) ||
   LINE.includes("\n")
 ) {
-  throw new Error(`entry line fails the 1-140 char single-line gate: ${JSON.stringify(LINE)}`);
+  throw new Error(
+    `entry line fails the 1-140 char single-line gate: ${JSON.stringify(LINE)}`,
+  );
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", LINE, "utf8");
